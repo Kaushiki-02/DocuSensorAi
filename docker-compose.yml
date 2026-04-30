@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env  # Injects your GROQ_API_KEY securely
+    volumes:
+      - ./uploads:/app/uploads # Keeps your uploaded PDFs persistent on your local machine
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80" # Maps your browser's port 5173 to Nginx's internal port 80
+    depends_on:
+      - backend
+    restart: unless-stopped

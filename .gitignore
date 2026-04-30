@@ -1,0 +1,16 @@
+# Environments
+venv/
+.env
+
+# Python Caches
+__pycache__/
+*.pyc
+
+# Local Database & Uploads
+uploads/
+*.index
+*meta.json
+
+# Node modules (just in case)
+frontend/node_modules/
+frontend/dist/
